@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qmoney-payments"
+version = "0.1.0"
+description = "Official QMoney Payments API client for Python"
+authors = [
+    {name = "QMoney Team", email = "dev@qmoney.com"},
+]
+readme = "README.md"
+license = {text = "MIT"}
+keywords = ["qmoney", "payments", "api", "payment-processing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+dependencies = [
+    "requests>=2.25.0",
+    "pydantic>=1.8.0,<2.0.0",
+    "aiohttp>=3.8.0",
+    "cryptography>=3.4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov",
+    "pytest-asyncio",
+    "pytest-mock",
+    "responses>=0.23.0",
+    "black",
+    "isort",
+    "flake8",
+    "mypy",
+    "pre-commit",
+]
+docs = [
+    "mkdocs>=1.4.0",
+    "mkdocs-material>=8.0.0",
+    "mkdocstrings[python]>=0.18.0",
+]
+django = ["django>=3.2.0"]
+flask = ["flask>=2.0.0"]
+fastapi = ["fastapi>=0.68.0", "uvicorn>=0.15.0"]
+celery = ["celery>=5.0.0"]
+
+[project.urls]
+"Homepage" = "https://github.com/qmoney/qmoney-payments-python"
+"Documentation" = "https://qmoney.github.io/qmoney-payments-python"
+"Bug Reports" = "https://github.com/qmoney/qmoney-payments-python/issues"
+"Source" = "https://github.com/qmoney/qmoney-payments-python"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.black]
+line-length = 100
+target-version = ['py37']
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+
+[tool.mypy]
+python_version = "3.7"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--cov=qmoney_payments --cov-report=html --cov-report=term-missing -v"
